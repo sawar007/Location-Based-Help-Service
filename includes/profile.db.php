@@ -14,7 +14,7 @@ if(isset($_POST['submit']))
 	$state = $_POST['state'];
 	$zip = $_POST['zip'];
 
-	print $name;
+	print htmlspecialchars($name);
 
 	
 		
@@ -28,7 +28,7 @@ if(isset($_POST['submit']))
  <body>
 
 
-<?php print $name; ?>
+<?php print htmlspecialchars($name); ?>
 
  </body>
  </html>

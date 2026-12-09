@@ -738,8 +738,8 @@ you are, and do not turn away. </p>
  }
  echo'';
                    
- echo '<div class="'.$col_class.'"><p>'.$item['Name'].'</p> <h5>'.$item['Phone'].'</h5><p>'.$item['donation'].'</p> <p>'.$item['Address'].'</p> <p>'.$item['Address1'].'</p><p>'.$item['City'].'</p>
-        <p>'.$item['State'].'</p><p>'.$item['Zip'].'</p><hr></div>';     // Column with content
+ echo '<div class="'.$col_class.'"><p>'.htmlspecialchars($item['Name']).'</p> <h5>'.htmlspecialchars($item['Phone']).'</h5><p>'.htmlspecialchars($item['donation']).'</p> <p>'.htmlspecialchars($item['Address']).'</p> <p>'.htmlspecialchars($item['Address1']).'</p><p>'.htmlspecialchars($item['City']).'</p>
+        <p>'.htmlspecialchars($item['State']).'</p><p>'.htmlspecialchars($item['Zip']).'</p><hr></div>';     // Column with content
  if(($counter % $cols) == 0) { // If it's last column in each row then counter remainder will be zero
  echo '</div>'; //  Close the row
  }

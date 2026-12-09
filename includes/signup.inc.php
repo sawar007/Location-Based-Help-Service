@@ -10,7 +10,7 @@ if(isset($_POST['signup-submit'])){
 	$phone=$_POST['phn'];
 
 	if(empty($username) || empty($email) || empty($password) || empty($passwordRepeat) || empty($phone) ){
-		header("Location: ../pro_signup.php?error=emptyfields&uid=".$username."&mail=".$email);
+		header("Location: ../pro_signup.php?error=emptyfields&uid=".urlencode($username)."&mail=".urlencode($email));
 		exit();
 
 	}
@@ -24,11 +24,11 @@ if(isset($_POST['signup-submit'])){
 		exit();
 	}
 	else if(!preg_match("/^[a-zA-Z0-9]*$/", $username)){
-		header("Location: ../pro_signup.php?error=invaliduid&mail=".$email);	
+		header("Location: ../pro_signup.php?error=invaliduid&mail=".urlencode($email));	
 		exit();
 	}
 	else if($password !== $passwordRepeat){
-		header("Location: ../pro_signup.php?error=passwordcheck&uid=".$username."&mail=".$email);	
+		header("Location: ../pro_signup.php?error=passwordcheck&uid=".urlencode($username)."&mail=".urlencode($email));	
 		exit();
 	}
 	else{
@@ -47,7 +47,7 @@ if(isset($_POST['signup-submit'])){
 		mysqli_stmt_store_result($stmt);
 		$resultCheck = mysqli_stmt_num_rows($stmt);
 		if($resultCheck > 0){
-			header("Location: ../pro_signup.php?error=usertaken&mail=".$email);
+			header("Location: ../pro_signup.php?error=usertaken&mail=".urlencode($email));
 		}
 		else{
 		$sql= "INSERT INTO users (uidusers,emial,pwdusers,phnuser )  values (?, ?, ?, ?)";

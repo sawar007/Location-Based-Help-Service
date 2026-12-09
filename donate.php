@@ -251,9 +251,9 @@ if(isset($_POST['submit']))
 
 
   
-  $query = "insert into donate1(Name, Phone, Address, Address1, City, State, Zip,userid,donation)  values('$name','$phone', '$sad','$sad1','$city','$state','$zip','$id','$donating')";
-
-  $query_bool = mysqli_query($conn, $query);
+  $stmt = mysqli_prepare($conn, "insert into donate1(Name, Phone, Address, Address1, City, State, Zip,userid,donation)  values(?, ?, ?, ?, ?, ?, ?, ?, ?)");
+  mysqli_stmt_bind_param($stmt, "sssssssss", $name, $phone, $sad, $sad1, $city, $state, $zip, $id, $donating);
+  $query_bool = mysqli_stmt_execute($stmt);
   if(!$query_bool)
   {
     die("error" . mysqli_error($conn));
