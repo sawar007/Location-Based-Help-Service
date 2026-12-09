@@ -1,7 +1,7 @@
 <?php
 	$servername ="localhost";
 	$dbUsername = "root";
-	$dbPassword = "flatno887";
+	$dbPassword = getenv("DB_PASSWORD") ?: "";
 	$dbName = "LoginSystem";
 
 	$conn =mysqli_connect($servername, $dbUsername, $dbPassword, $dbName );

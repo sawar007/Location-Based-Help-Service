@@ -260,9 +260,9 @@ if(isset($_POST['submit']))
   $id = $_SESSION['userId'];
 
   
-  $query = "insert into profile(Name, Phone, Address, Address1, City, State, Zip,userid)  values('$name','$phone', '$sad','$sad1','$city','$state','$zip',$id)";
-
-  $query_bool = mysqli_query($conn, $query);
+  $stmt = mysqli_prepare($conn, "insert into profile(Name, Phone, Address, Address1, City, State, Zip,userid)  values(?, ?, ?, ?, ?, ?, ?, ?)");
+  mysqli_stmt_bind_param($stmt, "sssssssi", $name, $phone, $sad, $sad1, $city, $state, $zip, $id);
+  $query_bool = mysqli_stmt_execute($stmt);
   if(!$query_bool)
   {
     die("error" . mysqli_error($conn));
